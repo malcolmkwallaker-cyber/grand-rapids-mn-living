@@ -45,8 +45,9 @@ const facts = [
   d.mls ? { label: 'MLS #', value: d.mls } : null,
 ].filter(Boolean) as { label: string; value: string }[];
 
-const emailSubject = encodeURIComponent(`${d.address}, ${d.city} MN`);
-const gated = d.leadGate && !!d.externalPhotosUrl;
+const sold = d.status === 'sold';
+const emailSubject = encodeURIComponent(sold ? 'Northern Minnesota homes' : `${d.address}, ${d.city} MN`);
+const gated = !sold && d.leadGate && !!d.externalPhotosUrl;
 
 const listingSchema = {
   '@type': 'RealEstateListing',
@@ -132,11 +133,11 @@ const breadcrumbSchema = {
 
         <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-2 tracking-tight">{d.tagline}</h1>
         <p class="text-lg md:text-xl text-white/80">{address}</p>
-        <p class="text-3xl md:text-4xl font-extrabold text-[#c9973a] mt-3">{formatPrice(d.price)}</p>
+        <p class="text-3xl md:text-4xl font-extrabold text-[#c9973a] mt-3">{sold ? 'Sold for ' : ''}{formatPrice(d.price)}</p>
 
         <div class="grid sm:flex sm:flex-wrap gap-3 mt-6">
-          <a href="#inquire" class="bg-[#c9973a] text-white px-6 py-3 rounded-lg text-sm font-bold hover:bg-[#b8832e] transition-colors text-center">
-            Request a Private Showing
+          <a href={sold ? '/listings/' : '#inquire'} class="bg-[#c9973a] text-white px-6 py-3 rounded-lg text-sm font-bold hover:bg-[#b8832e] transition-colors text-center">
+            {sold ? 'Browse Current Listings' : 'Request a Private Showing'}
           </a>
           {d.externalPhotosUrl && (
             <a href={d.externalPhotosUrl} target="_blank" rel="noopener noreferrer"
@@ -242,8 +243,9 @@ const breadcrumbSchema = {
               : 'Browse the full photo set.'}
           </h2>
           <p class="text-white/70 text-sm leading-relaxed max-w-xl mb-6">
-            Open the full photo set, then come back here and request a private showing if you want to see
-            the property in person.
+            {sold
+              ? 'Browse the original listing photos.'
+              : 'Open the full photo set, then come back here and request a private showing if you want to see the property in person.'}
           </p>
           <div class="flex flex-wrap gap-3">
             <a href={d.externalPhotosUrl} target="_blank" rel="noopener noreferrer"
@@ -253,15 +255,23 @@ const breadcrumbSchema = {
               class="bg-white text-[#1e3a5f] px-6 py-3 rounded-lg text-sm font-bold hover:bg-slate-100 transition-colors">
               View All Photos ↗
             </a>
-            <a href="#inquire"
+            <a href={sold ? '/listings/' : '#inquire'}
               class="bg-[#c9973a] text-white px-6 py-3 rounded-lg text-sm font-bold hover:bg-[#b8832e] transition-colors">
-              Request a Showing
+              {sold ? 'Browse Current Listings' : 'Request a Showing'}
             </a>
           </div>
         </section>
       )}
 
       <!-- Inquiry Form -->
+      {sold ? (
+        <section class="card p-6 md:p-8">
+          <span class="eyebrow">Sold</span>
+          <h2 class="text-3xl font-extrabold text-[#1e3a5f] tracking-tight mt-1 mb-2">This home has sold</h2>
+          <p class="text-slate-500 text-sm mb-5">Looking for something similar in Northern Minnesota?</p>
+          <a href="/listings/" class="btn-primary">Browse Current Listings</a>
+        </section>
+      ) : (
       <section id="inquire" class="card p-6 md:p-8 scroll-mt-24">
         <span class="eyebrow">Get more information</span>
         <h2 class="text-3xl font-extrabold text-[#1e3a5f] tracking-tight mt-1 mb-2">Want to see this home?</h2>
@@ -340,6 +350,7 @@ const breadcrumbSchema = {
           </p>
         </form>
       </section>
+      )}
     </div>
 
     <!-- Sidebar -->
@@ -358,8 +369,9 @@ const breadcrumbSchema = {
           </div>
         </div>
         <p class="text-sm text-white/70 leading-relaxed mb-5">
-          Questions about the property, financing or availability? Reach out directly, or send the form
-          and I'll follow up.
+          {sold
+            ? 'Looking for a similar home? Reach out about homes currently available.'
+            : "Questions about the property, financing or availability? Reach out directly, or send the form and I'll follow up."}
         </p>
         <div class="space-y-2">
           <a href={`tel:${agent.phone}`}
