@@ -4,8 +4,8 @@ city: "Deer River"
 state: "MN"
 zip: "56636"
 county: "Itasca"
-price: 274999
-status: "active"
+price: 260000
+status: "sold"
 beds: 3
 baths: 2
 sqft: 1328
@@ -16,7 +16,7 @@ mls: "7153699"
 listDate: 2026-10-02
 agent: "malcolm-wallaker"
 tagline: "Room to breathe on 10.23 acres."
-description: "3 bed, 2 bath one-level home built in 2021 on 10.23 acres in Deer River, MN. 1,328 finished square feet, large kitchen island, private primary suite, storage sheds and paved county road access. Listed at $274,999."
+description: "3 bed, 2 bath one-level home built in 2021 on 10.23 acres in Deer River, MN. 1,328 finished square feet, large kitchen island, private primary suite, storage sheds and paved county road access. Sold November 20, 2026, for $260,000."
 heroImage: "https://fastly.ratemyagent.com/aa4a17ff-f1bd-f111-ac12-06ffa8295271?format=auto&quality=90&width=1800"
 photoCount: 33
 externalPhotosUrl: "https://www.ratemyagent.com/real-estate-agency/pemberton-re/property-listings/41255-cr-19-56636-bykgpo"
@@ -57,12 +57,6 @@ The property sits on 10.23 acres with a cleared yard surrounded by trees. There 
 
 Access is off paved County Road 19, so you are not fighting a long dirt road every spring.
 
-## Who this home fits
+## Explore Deer River
 
-If you have been looking in the Deer River and Grand Rapids area for acreage that does not come with a 1970s fixer-upper attached, this is a rare combination. Newer homes on ten-plus acres in Itasca County do not come up often, and when they do they usually carry a higher price than this one.
-
-Want to understand the area before you tour? Start with my [buyer's guide to Deer River](/blog/deer-river-mn-a-buyer-s-guide-to-living-and-buying-in-a-small-northern-town), or see who is working this market in my [Deer River agent guide](/geo/best-realtors-in-deer-river-mn-top-local-real-estate-agents).
-
-## See it in person
-
-There are 33 listing photos to look through, and photos only go so far on an acreage property. If this looks like the right fit, send me a note below or call and we will get you out there.
+Learn about the area in our [buyer's guide to Deer River](/blog/deer-river-mn-a-buyer-s-guide-to-living-and-buying-in-a-small-northern-town), or [browse current listings](/listings/).
